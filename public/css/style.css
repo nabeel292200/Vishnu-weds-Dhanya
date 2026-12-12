@@ -1715,11 +1715,7 @@ body.finale-particles .finale-fallback{opacity:0}
 
 @media (min-width: 992px) {
   .family-photos {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .family-photo-card:nth-child(3) {
-    grid-column: span 1;
-    max-width: none;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1775,3 +1771,21 @@ body.finale-particles .finale-fallback{opacity:0}
   letter-spacing: 0.04em;
 }
 
+
+/* ---------- pre-wedding wall · responsive ---------- */
+@media (max-width:760px){.photo-wall{columns:2;column-gap:14px}}
+@media (max-width:420px){.photo-wall{column-gap:10px}}
+
+/* ---------- couple name board ---------- */
+.name-board{
+  max-width:360px;margin:clamp(36px,7vw,56px) auto 0;padding:10px 10px 0;text-align:center;
+  background:linear-gradient(165deg,#fffcf5,#f3e9d6);border:1px solid rgba(231,201,122,.6);
+  border-radius:10px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);
+}
+.name-board__photo img{display:block;width:100%;height:auto;border-radius:6px}
+.name-board__plate{
+  display:flex;align-items:baseline;justify-content:center;gap:.5em;padding:16px 8px 18px;
+  font-family:var(--f-display);color:#8B1A2A;
+}
+.name-board__n{font-size:clamp(26px,7vw,34px);letter-spacing:.06em}
+.name-board__amp{font-size:clamp(20px,5vw,26px);font-style:italic;color:#C1962F}
