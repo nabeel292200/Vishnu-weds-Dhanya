@@ -734,3 +734,24 @@
   })();
 
 })();
+
+/* Our Film: pause the background music while the film plays, then resume it */
+(function () {
+  var film = document.getElementById('filmVideo');
+  var music = document.getElementById('bgAudio');
+  if (!film || !music) return;
+  var resume = false;
+  film.addEventListener('play', function () {
+    if (!music.paused) { resume = true; music.pause(); }
+  });
+  function restore() {
+    if (resume && !film.seeking) { resume = false; music.play().catch(function () {}); }
+  }
+  film.addEventListener('pause', restore);
+  film.addEventListener('ended', restore);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting && !film.paused && !document.fullscreenElement) film.pause();
+    }).observe(film);
+  }
+})();
